@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LinkLaunch AI — Free AI App & Website Promoter</title>
+  <meta name="description" content="Paste an app or website link, generate a free marketing kit, connect social accounts, and auto-post approved promotions through official platform APIs." />
+  <meta property="og:title" content="LinkLaunch AI" />
+  <meta property="og:description" content="A free AI-style marketing kit generator with connected-account auto-posting support." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="LinkLaunch AI home">
+        <span class="logo-mark">LL</span>
+        <span>LinkLaunch AI</span>
+      </a>
+      <div class="nav-links">
+        <a href="#generator">Generate</a>
+        <a href="#connect">Connect</a>
+        <a href="#how">How it works</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="section-shell hero">
+      <div>
+        <p class="eyebrow">Free AI marketing website</p>
+        <h1>Paste one link. Generate promo content. Auto-post with connected accounts.</h1>
+        <p class="hero-text">LinkLaunch AI creates captions, hashtags, scripts, QR codes, UTM links, and launch plans for any app or website. After a user connects TikTok, Instagram, Facebook, or YouTube, the site can publish through the official APIs with the user’s permission.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#generator">Create a promo kit</a>
+          <a class="button ghost" href="#connect">Connect accounts</a>
+        </div>
+        <p class="truth-note">Automatic posting is real, but it still depends on the platform giving your developer app the correct permissions. No secret posting, no password scraping, and no fake bot activity.</p>
+      </div>
+      <div class="hero-card" aria-hidden="true">
+        <div class="mock-phone">
+          <div class="phone-top"></div>
+          <div class="phone-screen">
+            <div class="mini-app-icon">AI</div>
+            <h3>Auto-post run ready</h3>
+            <p>4 platforms selected<br />1 public video URL<br />captions generated</p>
+            <div class="mini-bars"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+        <div class="floating-card card-one"><span>Step 1</span><strong>Paste your app or website link</strong></div>
+        <div class="floating-card card-two"><span>Step 2</span><strong>Publish to connected platforms</strong></div>
+      </div>
+    </section>
+
+    <section class="section-shell" id="features">
+      <div class="section-heading">
+        <p class="eyebrow">What it creates</p>
+        <h2>Everything needed for a free launch push.</h2>
+      </div>
+      <div class="feature-grid">
+        <article><h3>Promo captions</h3><p>TikTok, Reels, X, LinkedIn, Reddit, WhatsApp, and email copy.</p></article>
+        <article><h3>Auto-posting</h3><p>Publishes to connected accounts using official OAuth tokens and platform APIs.</p></article>
+        <article><h3>Tracking</h3><p>Creates a UTM link and QR code so you can track clicks in analytics.</p></article>
+        <article><h3>UGC script</h3><p>Builds a short vertical video script with a hook, demo, benefit, and CTA.</p></article>
+      </div>
+    </section>
+
+    <section class="section-shell connect" id="connect">
+      <div class="section-heading">
+        <p class="eyebrow">Connected accounts</p>
+        <h2>Connect once, then auto-post approved promos.</h2>
+        <p class="section-text">Add your free developer app keys in Netlify, then users can authorize their own social accounts. Tokens are encrypted in secure HTTP-only cookies.</p>
+      </div>
+      <div class="connection-grid" id="connectionGrid" aria-live="polite"></div>
+      <div class="setup-note">
+        <strong>Setup needed:</strong> Add your keys in Netlify Environment Variables using <code>.env.example</code>. Callback URL format: <code>https://your-site.netlify.app/.netlify/functions/oauth-callback?provider=PROVIDER</code>.
+      </div>
+    </section>
+
+    <section class="section-shell generator" id="generator">
+      <aside class="panel form-panel">
+        <p class="eyebrow">Generator</p>
+        <h2>Create a free promo kit</h2>
+        <p class="section-text">Paste an app or website link. Add details only if you want better copy.</p>
+        <form id="promoForm">
+          <label for="linkInput">App or website link</label>
+          <input id="linkInput" type="url" placeholder="https://apps.apple.com/... or https://example.com" required />
+
+          <div class="two-col">
+            <div>
+              <label for="nameInput">Name</label>
+              <input id="nameInput" type="text" placeholder="Optional" />
+            </div>
+            <div>
+              <label for="audienceInput">Audience</label>
+              <input id="audienceInput" type="text" placeholder="Content creators, students..." />
+            </div>
+          </div>
+
+          <div class="two-col">
+            <div>
+              <label for="goalInput">Main goal</label>
+              <select id="goalInput">
+                <option value="downloads">App downloads</option>
+                <option value="visits">Website visits</option>
+                <option value="signups">Signups</option>
+                <option value="leads">Leads</option>
+                <option value="views">Views</option>
+              </select>
+            </div>
+            <div>
+              <label for="toneInput">Tone</label>
+              <select id="toneInput">
+                <option value="exciting">Exciting</option>
+                <option value="friendly">Friendly</option>
+                <option value="professional">Professional</option>
+                <option value="viral">Viral</option>
+                <option value="simple">Simple</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="notesInput">What does it do?</label>
+          <textarea id="notesInput" rows="4" placeholder="Example: An astronomy app that helps users find the Milky Way on a map."></textarea>
+
+          <label for="keywordsInput">Keywords</label>
+          <input id="keywordsInput" type="text" placeholder="AI, fitness, budget, game, astronomy" />
+
+          <div class="form-actions">
+            <button class="button primary" type="submit">Generate promo kit</button>
+            <button class="button ghost" type="button" id="demoButton">Use demo</button>
+          </div>
+        </form>
+      </aside>
+
+      <section class="panel output-panel" id="outputPanel" aria-live="polite">
+        <div class="empty-state">
+          <div class="empty-icon">🚀</div>
+          <h2>Your promo kit will appear here.</h2>
+          <p>Generate content, then select connected platforms and click <strong>Auto-post now</strong>.</p>
+        </div>
+      </section>
+    </section>
+
+    <section class="section-shell" id="how">
+      <div class="section-heading">
+        <p class="eyebrow">How it works</p>
+        <h2>Built for free hosting and honest automation.</h2>
+      </div>
+      <div class="steps">
+        <article class="step"><span>1</span><h3>Deploy free</h3><p>Upload the folder to Netlify, Vercel, GitHub Pages, or another static host. Netlify is recommended for the included functions.</p></article>
+        <article class="step"><span>2</span><h3>Add API keys</h3><p>Create developer apps for each platform and add the keys from <code>.env.example</code>.</p></article>
+        <article class="step"><span>3</span><h3>Connect accounts</h3><p>Users authorize TikTok, Meta, and Google through official OAuth screens.</p></article>
+        <article class="step"><span>4</span><h3>Auto-post</h3><p>The publish function posts text, links, images, or videos where each platform allows it.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <template id="resultTemplate">
+    <div class="result-stack">
+      <div class="result-header">
+        <div>
+          <p class="eyebrow">Promo kit</p>
+          <h2 data-field="title"></h2>
+          <p class="domain-line" data-field="domain"></p>
+        </div>
+        <button class="copy-btn" type="button" data-action="copyAll">Copy all</button>
+      </div>
+
+      <div class="result-grid">
+        <article class="result-card highlight">
+          <div class="card-title-row"><h3>Headline</h3><button class="copy-btn" type="button" data-copy-target="headline">Copy</button></div>
+          <p data-field="headline"></p>
+        </article>
+        <article class="result-card highlight">
+          <div class="card-title-row"><h3>Description</h3><button class="copy-btn" type="button" data-copy-target="description">Copy</button></div>
+          <p data-field="description"></p>
+        </article>
+      </div>
+
+      <article class="result-card publish-card">
+        <div class="card-title-row">
+          <div>
+            <h3>Auto-post to connected accounts</h3>
+            <p class="muted-small">Choose platforms, add a public image/video URL when required, then publish through official APIs.</p>
+          </div>
+          <button class="copy-btn" type="button" data-copy-target="publishText">Copy post</button>
+        </div>
+        <label for="publishTextBox">Post text</label>
+        <textarea id="publishTextBox" data-field="publishText" rows="6"></textarea>
+        <div class="publish-grid">
+          <div>
+            <label for="mediaUrlBox">Public media URL</label>
+            <input id="mediaUrlBox" data-field="mediaUrl" type="url" placeholder="https://your-site.com/video.mp4 or image.jpg" />
+            <p class="muted-small">TikTok and YouTube require a video URL. Instagram requires a public image or video URL. Facebook can post a link without media.</p>
+          </div>
+          <div>
+            <label for="mediaTypeBox">Media type</label>
+            <select id="mediaTypeBox" data-field="mediaType">
+              <option value="none">No media / link post</option>
+              <option value="image">Image</option>
+              <option value="video">Video</option>
+            </select>
+            <label for="privacyBox" class="spaced-label">Privacy</label>
+            <select id="privacyBox" data-field="privacy">
+              <option value="public">Public where approved</option>
+              <option value="unlisted">Unlisted / limited where supported</option>
+              <option value="private">Private / self-only</option>
+            </select>
+          </div>
+        </div>
+        <div class="platform-picker" data-field="platformPicker"></div>
+        <div class="compact-actions">
+          <button class="button primary" type="button" data-action="publish">Auto-post now</button>
+        </div>
+        <div class="publish-results" data-field="publishResults"></div>
+      </article>
+
+      <div class="result-grid">
+        <article class="result-card">
+          <div class="card-title-row"><h3>Social captions</h3><button class="copy-btn" type="button" data-copy-target="captions">Copy</button></div>
+          <div class="copy-zone" data-field="captions"></div>
+        </article>
+        <article class="result-card">
+          <div class="card-title-row"><h3>UGC video script</h3><button class="copy-btn" type="button" data-copy-target="script">Copy</button></div>
+          <div class="copy-zone script-block" data-field="script"></div>
+        </article>
+      </div>
+
+      <div class="result-grid">
+        <article class="result-card">
+          <h3>7-day launch plan</h3>
+          <ol class="plan-list" data-field="plan"></ol>
+        </article>
+        <article class="result-card">
+          <div class="card-title-row"><h3>Outreach message</h3><button class="copy-btn" type="button" data-copy-target="outreach">Copy</button></div>
+          <p data-field="outreach"></p>
+        </article>
+      </div>
+
+      <div class="result-grid">
+        <article class="result-card">
+          <div class="card-title-row"><h3>Hashtags</h3><button class="copy-btn" type="button" data-copy-target="hashtags">Copy</button></div>
+          <p class="tag-line" data-field="hashtags"></p>
+        </article>
+        <article class="result-card">
+          <div class="card-title-row"><h3>SEO keywords</h3><button class="copy-btn" type="button" data-copy-target="seo">Copy</button></div>
+          <p data-field="seo"></p>
+        </article>
+      </div>
+
+      <article class="result-card share-card">
+        <div>
+          <h3>Free share links + tracking URL</h3>
+          <div class="link-box"><input data-field="utm" readonly /><button class="copy-btn" type="button" data-copy-target="utm">Copy</button></div>
+          <div class="share-buttons" data-field="shares"></div>
+        </div>
+        <div class="qr-wrap">
+          <img data-field="qr" alt="QR code for promo link" />
+          <a class="small-link" data-field="qrDownload" download="linklaunch-qr.png" target="_blank" rel="noopener">Download QR</a>
+        </div>
+      </article>
+
+      <article class="result-card warning-card">
+        <h3>Automation rules</h3>
+        <p>Automatic posting only works when the account owner connects their account and the platform approves the required scopes. The site does not collect passwords, spoof logins, scrape private APIs, or bypass platform rules.</p>
+      </article>
+    </div>
+  </template>
+
+  <footer class="footer">
+    <p>LinkLaunch AI — free static website starter with optional connected-account publishing.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "linklaunch-ai-connected",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Free connected-account marketing website starter for apps and websites.",
+  "scripts": {
+    "dev": "netlify dev",
+    "start": "netlify dev"
+  },
+  "devDependencies": {
+    "netlify-cli": "latest"
+  }
+}
